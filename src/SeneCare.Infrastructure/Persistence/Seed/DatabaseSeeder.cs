@@ -19,6 +19,8 @@ public sealed partial class DatabaseSeeder(SeneCareDbContext db, TimeProvider cl
 {
     private const string LocationsResource = "SeneCare.Infrastructure.Persistence.Seed.senegal-locations.json";
 
+    private const string CentersResource = "SeneCare.Infrastructure.Persistence.Seed.senegal-place-centers.json";
+
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
 
     public async Task SeedAsync(CancellationToken cancellationToken = default)
@@ -63,14 +65,24 @@ public sealed partial class DatabaseSeeder(SeneCareDbContext db, TimeProvider cl
 
     private async Task SeedLocationsAsync(CancellationToken cancellationToken)
     {
-        var data = await LoadLocationsAsync(cancellationToken);
+        var data = await LoadAsync<LocationsFile>(LocationsResource, cancellationToken);
+        var centers = await LoadAsync<CentersFile>(CentersResource, cancellationToken);
         var regions = await db.Regions.ToDictionaryAsync(r => r.Slug, cancellationToken);
         var departments = await db.Departments.ToDictionaryAsync(d => (d.RegionId, d.Slug), cancellationToken);
         var communes = await db.Communes.ToDictionaryAsync(c => (c.DepartmentId, c.Slug), cancellationToken);
-        var neighborhoods = (await db.Neighborhoods.Select(n => new { n.CommuneId, n.Slug }).ToListAsync(cancellationToken))
-            .Select(n => (n.CommuneId, n.Slug))
-            .ToHashSet();
+        var neighborhoods = await db.Neighborhoods.ToDictionaryAsync(n => (n.CommuneId, n.Slug), cancellationToken);
         var added = 0;
+        var located = 0;
+
+        // Centres (OpenStreetMap, keyed by slug path « dakar/dakar/ngor/almadies »): filled when missing only.
+        void Locate(Place place, IReadOnlyDictionary<string, double[]>? known, string key)
+        {
+            if (place.Center is null && known?.GetValueOrDefault(key) is [var latitude, var longitude])
+            {
+                place.SetCenter(new GeoPoint(latitude, longitude));
+                located++;
+            }
+        }
 
         foreach (var regionData in data.Regions)
         {
@@ -83,6 +95,7 @@ public sealed partial class DatabaseSeeder(SeneCareDbContext db, TimeProvider cl
                 added++;
             }
 
+            Locate(region, centers.Regions, regionSlug);
             foreach (var departmentData in regionData.Departments)
             {
                 var departmentSlug = Slug.From(departmentData.Name);
@@ -105,15 +118,23 @@ public sealed partial class DatabaseSeeder(SeneCareDbContext db, TimeProvider cl
                         added++;
                     }
 
+                    var communeKey = $"{regionSlug}/{departmentSlug}/{communeSlug}";
+                    Locate(commune, centers.Communes, communeKey);
                     var neighborhoodNames = communeData.Neighborhoods is { Count: > 0 } names ? names : [communeData.Name];
                     foreach (var name in neighborhoodNames)
                     {
                         var slug = Slug.From(name);
-                        if (neighborhoods.Add((commune.Id, slug)))
+                        if (!neighborhoods.TryGetValue((commune.Id, slug), out var neighborhood))
                         {
-                            db.Neighborhoods.Add(new Neighborhood(Guid.CreateVersion7(), commune.Id, name, slug));
+                            neighborhood = new Neighborhood(Guid.CreateVersion7(), commune.Id, name, slug);
+                            db.Neighborhoods.Add(neighborhood);
+                            neighborhoods[(commune.Id, slug)] = neighborhood;
                             added++;
                         }
+
+                        // A neighborhood named after its commune shares its centre.
+                        Locate(neighborhood, centers.Neighborhoods, $"{communeKey}/{slug}");
+                        Locate(neighborhood, slug == communeSlug ? centers.Communes : null, communeKey);
                     }
                 }
             }
@@ -122,6 +143,11 @@ public sealed partial class DatabaseSeeder(SeneCareDbContext db, TimeProvider cl
         if (added > 0)
         {
             LogSeeded(logger, added, "locations");
+        }
+
+        if (located > 0)
+        {
+            LogSeeded(logger, located, "place centres");
         }
     }
 
@@ -171,16 +197,21 @@ public sealed partial class DatabaseSeeder(SeneCareDbContext db, TimeProvider cl
         db.NeighborhoodPrograms.AddRange(withoutProgram.Select(id => new NeighborhoodProgram(id, threshold)));
     }
 
-    private static async Task<LocationsFile> LoadLocationsAsync(CancellationToken cancellationToken)
+    private static async Task<T> LoadAsync<T>(string resource, CancellationToken cancellationToken)
     {
-        await using var stream = typeof(DatabaseSeeder).Assembly.GetManifestResourceStream(LocationsResource)
-            ?? throw new InvalidOperationException($"Embedded resource {LocationsResource} not found.");
-        return await JsonSerializer.DeserializeAsync<LocationsFile>(stream, JsonOptions, cancellationToken)
-            ?? throw new InvalidOperationException("Invalid locations file.");
+        await using var stream = typeof(DatabaseSeeder).Assembly.GetManifestResourceStream(resource)
+            ?? throw new InvalidOperationException($"Embedded resource {resource} not found.");
+        return await JsonSerializer.DeserializeAsync<T>(stream, JsonOptions, cancellationToken)
+            ?? throw new InvalidOperationException($"Invalid file {resource}.");
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Seeded {Count} {Kind}")]
     private static partial void LogSeeded(ILogger logger, int count, string kind);
+
+    private sealed record CentersFile(
+        IReadOnlyDictionary<string, double[]>? Regions,
+        IReadOnlyDictionary<string, double[]>? Communes,
+        IReadOnlyDictionary<string, double[]>? Neighborhoods);
 
     private sealed record LocationsFile(IReadOnlyList<RegionData> Regions);
 

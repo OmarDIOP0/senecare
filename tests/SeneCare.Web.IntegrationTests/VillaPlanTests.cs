@@ -22,7 +22,7 @@ public sealed class VillaPlanTests(WebAppFixture app)
                     join c in db.Communes on n.CommuneId equals c.Id
                     join d in db.Departments on c.DepartmentId equals d.Id
                     join r in db.Regions on d.RegionId equals r.Id
-                    where r.Name == "Dakar" && r.IsServed && c.IsServed
+                    where n.Name == "Almadies" && r.IsServed && c.IsServed
                     select n.Id)
                 .FirstAsync();
         }
@@ -66,7 +66,7 @@ public sealed class VillaPlanTests(WebAppFixture app)
             ["Kind"] = kind,
             ["Name"] = name,
             ["NeighborhoodId"] = neighborhoodId.ToString(),
-            ["Latitude"] = "14.6928",
-            ["Longitude"] = "-17.4467",
+            ["Latitude"] = "14.7456",
+            ["Longitude"] = "-17.5130",
         }, [("photos", "facade.png", Png)]);
 }

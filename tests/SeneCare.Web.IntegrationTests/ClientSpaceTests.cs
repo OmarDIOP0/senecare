@@ -103,7 +103,7 @@ public partial class ClientSpaceTests(WebAppFixture app)
         var fields = HomeFields();
         await using (var db = app.Database.CreateContext())
         {
-            fields["NeighborhoodId"] = (await db.Neighborhoods.Select(n => n.Id).FirstAsync()).ToString();
+            fields["NeighborhoodId"] = (await db.Neighborhoods.Where(n => n.Name == "Almadies").Select(n => n.Id).SingleAsync()).ToString();
         }
 
         var response = await client.SubmitMultipartAsync(

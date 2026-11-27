@@ -19,13 +19,42 @@
     }).addTo(map);
 
     let marker = start ? L.marker(start).addTo(map) : null;
+
+    // The chosen neighborhood (app.js « sc:neighborhood »): where the map opens, and how far from it a pin may be.
+    // The server refuses the same pins (AddPropertyHandler); here the person learns it at once.
+    let area = null;
+    let areaName = "";
+    const warning = document.querySelector("[data-map-warning]");
+    const inSenegal = (p) => p.lat >= 12.2 && p.lat <= 16.8 && p.lng >= -17.7 && p.lng <= -11.2;
+    const check = () => {
+      if (!warning) return;
+      const point = marker?.getLatLng();
+      const far = point && (!inSenegal(point) || (area && map.distance(point, [area.lat, area.lng]) > area.radius * 1000));
+      warning.textContent = far
+        ? (area && inSenegal(point) ? warning.dataset.textFar.replace("{0}", areaName) : warning.dataset.textAbroad)
+        : "";
+      warning.hidden = !far;
+    };
+
     const place = (point, zoom) => {
       lat.value = point.lat.toFixed(6);
       lng.value = point.lng.toFixed(6);
       if (marker) marker.setLatLng(point);
       else marker = L.marker(point).addTo(map);
       if (zoom) map.setView(point, zoom);
+      check();
     };
+
+    document.addEventListener("sc:neighborhood", (event) => {
+      areaName = event.detail?.name ?? "";
+      area = event.detail?.area ?? null;
+      if (!area) { check(); return; }
+      // Open on the neighborhood, unless the pin is already in it (it was placed there on purpose).
+      const pin = marker?.getLatLng();
+      const pinInside = pin && map.distance(pin, [area.lat, area.lng]) <= area.radius * 1000;
+      if (!pinInside) map.setView([area.lat, area.lng], area.zoom || 15);
+      check();
+    });
 
     map.on("click", (event) => place(event.latlng));
 
@@ -47,7 +76,7 @@
     document.addEventListener("sc:wizard-step", () => {
       if (element.offsetParent === null) return;
       map.invalidateSize();
-      if (!marker) map.setView(DAKAR, 12);
+      if (!marker) map.setView(area ? [area.lat, area.lng] : DAKAR, area ? area.zoom || 15 : 12);
       askPositionOnPhone();
     });
     setTimeout(askPositionOnPhone, 0);

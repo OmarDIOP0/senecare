@@ -199,7 +199,12 @@
       search.focus();
     }
     results?.replaceChildren();
+    const d = option.dataset;
+    pickedArea(d.pickName, d.areaLat ? { lat: +d.areaLat, lng: +d.areaLng, radius: +d.areaRadius, zoom: +d.areaZoom } : null);
   });
+  // Tells the map (map.js) where the chosen neighborhood is: it opens there and checks the pin against it.
+  const pickedArea = (name, area) =>
+    document.dispatchEvent(new CustomEvent("sc:neighborhood", { detail: { name, area } }));
   // « Add my neighborhood » when the search finds nothing: created, then picked like a result.
   document.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-hood-submit]");
@@ -226,6 +231,7 @@
       const search = document.getElementById(field + "-recherche");
       if (search) { search.value = answer.label; search.setCustomValidity(""); search.setAttribute("aria-expanded", "false"); }
       document.getElementById(field + "-resultats")?.replaceChildren();
+      pickedArea(answer.name, answer.area);
     } catch {
       window.scToast?.(button.dataset.textChoose, "erreur");
     } finally {

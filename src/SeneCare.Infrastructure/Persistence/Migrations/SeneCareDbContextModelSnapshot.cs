@@ -2362,6 +2362,31 @@ namespace SeneCare.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_communes_departments_department_id");
+
+                    b.OwnsOne("SeneCare.Domain.Common.GeoPoint", "Center", b1 =>
+                        {
+                            b1.Property<Guid>("CommuneId")
+                                .HasColumnType("uniqueidentifier")
+                                .HasColumnName("id");
+
+                            b1.Property<double>("Latitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_latitude");
+
+                            b1.Property<double>("Longitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_longitude");
+
+                            b1.HasKey("CommuneId");
+
+                            b1.ToTable("communes");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CommuneId")
+                                .HasConstraintName("fk_communes_communes_id");
+                        });
+
+                    b.Navigation("Center");
                 });
 
             modelBuilder.Entity("SeneCare.Domain.Locations.CoverageRequest", b =>
@@ -2388,6 +2413,31 @@ namespace SeneCare.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_departments_regions_region_id");
+
+                    b.OwnsOne("SeneCare.Domain.Common.GeoPoint", "Center", b1 =>
+                        {
+                            b1.Property<Guid>("DepartmentId")
+                                .HasColumnType("uniqueidentifier")
+                                .HasColumnName("id");
+
+                            b1.Property<double>("Latitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_latitude");
+
+                            b1.Property<double>("Longitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_longitude");
+
+                            b1.HasKey("DepartmentId");
+
+                            b1.ToTable("departments");
+
+                            b1.WithOwner()
+                                .HasForeignKey("DepartmentId")
+                                .HasConstraintName("fk_departments_departments_id");
+                        });
+
+                    b.Navigation("Center");
                 });
 
             modelBuilder.Entity("SeneCare.Domain.Locations.Neighborhood", b =>
@@ -2398,6 +2448,59 @@ namespace SeneCare.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_neighborhoods_communes_commune_id");
+
+                    b.OwnsOne("SeneCare.Domain.Common.GeoPoint", "Center", b1 =>
+                        {
+                            b1.Property<Guid>("NeighborhoodId")
+                                .HasColumnType("uniqueidentifier")
+                                .HasColumnName("id");
+
+                            b1.Property<double>("Latitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_latitude");
+
+                            b1.Property<double>("Longitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_longitude");
+
+                            b1.HasKey("NeighborhoodId");
+
+                            b1.ToTable("neighborhoods");
+
+                            b1.WithOwner()
+                                .HasForeignKey("NeighborhoodId")
+                                .HasConstraintName("fk_neighborhoods_neighborhoods_id");
+                        });
+
+                    b.Navigation("Center");
+                });
+
+            modelBuilder.Entity("SeneCare.Domain.Locations.Region", b =>
+                {
+                    b.OwnsOne("SeneCare.Domain.Common.GeoPoint", "Center", b1 =>
+                        {
+                            b1.Property<Guid>("RegionId")
+                                .HasColumnType("uniqueidentifier")
+                                .HasColumnName("id");
+
+                            b1.Property<double>("Latitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_latitude");
+
+                            b1.Property<double>("Longitude")
+                                .HasColumnType("float")
+                                .HasColumnName("center_longitude");
+
+                            b1.HasKey("RegionId");
+
+                            b1.ToTable("regions");
+
+                            b1.WithOwner()
+                                .HasForeignKey("RegionId")
+                                .HasConstraintName("fk_regions_regions_id");
+                        });
+
+                    b.Navigation("Center");
                 });
 
             modelBuilder.Entity("SeneCare.Domain.Neighborhoods.GreeningOperation", b =>

@@ -8,7 +8,8 @@ namespace SeneCare.Application.Locations;
 
 /// <summary>« Almadies » · Ngor, Dakar</summary>
 /// <param name="Served">In a zone SENECARE covers; otherwise shown with « Prévenez-moi » and not selectable.</param>
-public sealed record NeighborhoodOption(Guid Id, string Name, string Commune, string Department, string Region, bool Served = true, Guid CommuneId = default)
+/// <param name="Area">Where the map opens once it is chosen, and how far from it a pin is accepted.</param>
+public sealed record NeighborhoodOption(Guid Id, string Name, string Commune, string Department, string Region, bool Served = true, Guid CommuneId = default, PlaceArea? Area = null)
 {
     public string Context => Commune == Name ? $"{Department}, {Region}" : $"{Commune}, {Department}";
 }
@@ -36,11 +37,25 @@ public sealed class SearchNeighborhoodsHandler(IApplicationDbContext db)
                 join r in db.Regions on d.RegionId equals r.Id
                 where n.Slug.Contains(query) || c.Slug.Contains(query)
                 orderby (c.IsServed && r.IsServed) descending, n.Slug.StartsWith(query) descending, n.Name
-                select new NeighborhoodOption(n.Id, n.Name, c.Name, d.Name, r.Name, c.IsServed && r.IsServed, c.Id))
+                select new
+                {
+                    n.Id,
+                    n.Name,
+                    Commune = c.Name,
+                    Department = d.Name,
+                    Region = r.Name,
+                    Served = c.IsServed && r.IsServed,
+                    CommuneId = c.Id,
+                    NeighborhoodCenter = n.Center,
+                    CommuneCenter = c.Center,
+                    RegionCenter = r.Center,
+                })
             .AsNoTracking()
             .Take(MaxResults)
             .ToListAsync(cancellationToken);
-        return rows;
+        return [.. rows.Select(x => new NeighborhoodOption(
+            x.Id, x.Name, x.Commune, x.Department, x.Region, x.Served, x.CommuneId,
+            PlaceArea.Of(x.NeighborhoodCenter, x.CommuneCenter, x.RegionCenter)))];
     }
 }
 
@@ -80,7 +95,7 @@ public sealed class SuggestNeighborhoodHandler(IApplicationDbContext db, Coverag
                 join d in db.Departments on c.DepartmentId equals d.Id
                 join r in db.Regions on d.RegionId equals r.Id
                 where c.Id == command.CommuneId
-                select new { c.Name, Department = d.Name, Region = r.Name })
+                select new { c.Name, Department = d.Name, Region = r.Name, CommuneCenter = c.Center, RegionCenter = r.Center })
             .AsNoTracking()
             .FirstOrDefaultAsync(cancellationToken);
         if (commune is null)
@@ -98,7 +113,9 @@ public sealed class SuggestNeighborhoodHandler(IApplicationDbContext db, Coverag
             .FirstOrDefaultAsync(n => n.CommuneId == command.CommuneId && n.Slug == slug, cancellationToken);
         if (existing is not null)
         {
-            return Result<NeighborhoodOption>.Success(new NeighborhoodOption(existing.Id, existing.Name, commune.Name, commune.Department, commune.Region));
+            return Result<NeighborhoodOption>.Success(new NeighborhoodOption(
+                existing.Id, existing.Name, commune.Name, commune.Department, commune.Region, CommuneId: command.CommuneId,
+                Area: PlaceArea.Of(existing.Center, commune.CommuneCenter, commune.RegionCenter)));
         }
 
         var now = clock.GetUtcNow();
@@ -120,6 +137,8 @@ public sealed class SuggestNeighborhoodHandler(IApplicationDbContext db, Coverag
 
         db.Neighborhoods.Add(neighborhood);
         await db.SaveChangesAsync(cancellationToken);
-        return Result<NeighborhoodOption>.Success(new NeighborhoodOption(neighborhood.Id, neighborhood.Name, commune.Name, commune.Department, commune.Region));
+        return Result<NeighborhoodOption>.Success(new NeighborhoodOption(
+            neighborhood.Id, neighborhood.Name, commune.Name, commune.Department, commune.Region, CommuneId: command.CommuneId,
+            Area: PlaceArea.Of(null, commune.CommuneCenter, commune.RegionCenter)));
     }
 }

@@ -5,6 +5,7 @@ using SeneCare.Application.Media;
 using SeneCare.Domain.Accounts;
 using SeneCare.Domain.Billing;
 using SeneCare.Domain.Common;
+using SeneCare.Domain.Locations;
 
 namespace SeneCare.Application.Properties;
 
@@ -49,6 +50,17 @@ public sealed class AddPropertyHandler(IApplicationDbContext db, AccessControl a
         if (!await coverage.IsServedAsync(neighborhoodId, cancellationToken))
         {
             return Result<Guid>.Failure("place.not_served");
+        }
+
+        // A pin in Senegal and near the chosen neighborhood: a position from elsewhere would send the technician astray.
+        if (command.Latitude is { } pinLat && command.Longitude is { } pinLng
+            && pinLat is >= -90 and <= 90 && pinLng is >= -180 and <= 180)
+        {
+            var pin = new GeoPoint(pinLat, pinLng);
+            if (!PlaceArea.InSenegal(pin) || (await coverage.AreaOfAsync(neighborhoodId, cancellationToken) is { } area && !area.Contains(pin)))
+            {
+                return Result<Guid>.Failure("address.far_from_neighborhood");
+            }
         }
 
         if (command.Photos.Count > Property.MaxPhotos)

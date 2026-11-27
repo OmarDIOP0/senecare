@@ -1,0 +1,557 @@
+{
+ "_comment": "Centres approximatifs des lieux du référentiel (OpenStreetMap / Nominatim, novembre 2026, Louga et Vélingara corrigés à la main). Clés : slugs région/département/commune[/quartier]. Repris au démarrage pour les lieux sans centre.",
+ "regions": {
+  "dakar": [
+   14.77651,
+   -17.32264
+  ],
+  "thies": [
+   14.75387,
+   -16.86378
+  ],
+  "diourbel": [
+   14.78445,
+   -16.03165
+  ],
+  "saint-louis": [
+   16.09154,
+   -14.73378
+  ],
+  "kaolack": [
+   14.04808,
+   -16.01551
+  ],
+  "ziguinchor": [
+   12.75398,
+   -16.40393
+  ],
+  "fatick": [
+   13.9406,
+   -16.4024
+  ],
+  "kaffrine": [
+   14.24854,
+   -15.23548
+  ],
+  "kedougou": [
+   12.88568,
+   -12.28636
+  ],
+  "kolda": [
+   13.12915,
+   -14.41815
+  ],
+  "louga": [
+   15.39669,
+   -15.67793
+  ],
+  "matam": [
+   15.26814,
+   -13.69916
+  ],
+  "sedhiou": [
+   12.91025,
+   -15.55298
+  ],
+  "tambacounda": [
+   13.86863,
+   -13.31903
+  ]
+ },
+ "communes": {
+  "dakar/dakar/dakar-plateau": [
+   14.66732,
+   -17.43797
+  ],
+  "dakar/dakar/medina": [
+   14.68049,
+   -17.45093
+  ],
+  "dakar/dakar/gueule-tapee-fass-colobane": [
+   14.68828,
+   -17.45537
+  ],
+  "dakar/dakar/fann-point-e-amitie": [
+   14.69403,
+   -17.46213
+  ],
+  "dakar/dakar/goree": [
+   14.66641,
+   -17.39828
+  ],
+  "dakar/dakar/biscuiterie": [
+   14.70945,
+   -17.44983
+  ],
+  "dakar/dakar/dieuppeul-derkle": [
+   14.71981,
+   -17.45323
+  ],
+  "dakar/dakar/hlm": [
+   14.71007,
+   -17.44418
+  ],
+  "dakar/dakar/grand-dakar": [
+   14.70546,
+   -17.45411
+  ],
+  "dakar/dakar/sicap-liberte": [
+   14.723,
+   -17.46159
+  ],
+  "dakar/dakar/hann-bel-air": [
+   14.71564,
+   -17.43556
+  ],
+  "dakar/dakar/mermoz-sacre-coeur": [
+   14.70573,
+   -17.46921
+  ],
+  "dakar/dakar/ouakam": [
+   14.72474,
+   -17.48507
+  ],
+  "dakar/dakar/ngor": [
+   14.74879,
+   -17.51496
+  ],
+  "dakar/dakar/yoff": [
+   14.76036,
+   -17.46815
+  ],
+  "dakar/dakar/grand-yoff": [
+   14.73668,
+   -17.45281
+  ],
+  "dakar/dakar/patte-d-oie": [
+   14.74649,
+   -17.44069
+  ],
+  "dakar/dakar/parcelles-assainies": [
+   14.75941,
+   -17.43845
+  ],
+  "dakar/dakar/camberene": [
+   14.771,
+   -17.4237
+  ],
+  "dakar/guediawaye/golf-sud": [
+   14.77162,
+   -17.41391
+  ],
+  "dakar/guediawaye/medina-gounass": [
+   14.7717,
+   -17.38204
+  ],
+  "dakar/guediawaye/ndiareme-limamoulaye": [
+   14.78068,
+   -17.38226
+  ],
+  "dakar/guediawaye/sam-notaire": [
+   14.77465,
+   -17.39363
+  ],
+  "dakar/guediawaye/wakhinane-nimzatt": [
+   14.78543,
+   -17.38097
+  ],
+  "dakar/pikine/pikine-est": [
+   14.75728,
+   -17.38759
+  ],
+  "dakar/pikine/pikine-nord": [
+   14.76235,
+   -17.39207
+  ],
+  "dakar/pikine/pikine-ouest": [
+   14.75466,
+   -17.39869
+  ],
+  "dakar/pikine/dalifort": [
+   14.74149,
+   -17.40931
+  ],
+  "dakar/pikine/djiddah-thiaroye-kao": [
+   14.76554,
+   -17.38963
+  ],
+  "dakar/pikine/guinaw-rail-nord": [
+   14.75367,
+   -17.38359
+  ],
+  "dakar/pikine/guinaw-rail-sud": [
+   14.74816,
+   -17.38364
+  ],
+  "dakar/pikine/thiaroye-gare": [
+   14.76153,
+   -17.37153
+  ],
+  "dakar/pikine/thiaroye-sur-mer": [
+   14.74199,
+   -17.39524
+  ],
+  "dakar/pikine/diamaguene-sicap-mbao": [
+   14.75606,
+   -17.35159
+  ],
+  "dakar/pikine/mbao": [
+   14.74154,
+   -17.32615
+  ],
+  "dakar/pikine/tivaouane-diacksao": [
+   14.74527,
+   -17.37812
+  ],
+  "dakar/keur-massar/keur-massar-nord": [
+   14.76889,
+   -17.349
+  ],
+  "dakar/keur-massar/keur-massar-sud": [
+   14.77183,
+   -17.30766
+  ],
+  "dakar/keur-massar/malika": [
+   14.77664,
+   -17.31976
+  ],
+  "dakar/keur-massar/yeumbeul-nord": [
+   14.77912,
+   -17.35518
+  ],
+  "dakar/keur-massar/yeumbeul-sud": [
+   14.76889,
+   -17.349
+  ],
+  "dakar/rufisque/rufisque-est": [
+   14.71765,
+   -17.2551
+  ],
+  "dakar/rufisque/rufisque-nord": [
+   14.72971,
+   -17.27132
+  ],
+  "dakar/rufisque/rufisque-ouest": [
+   14.74375,
+   -17.29793
+  ],
+  "dakar/rufisque/bargny": [
+   14.69383,
+   -17.22974
+  ],
+  "dakar/rufisque/diamniadio": [
+   14.72022,
+   -17.18424
+  ],
+  "dakar/rufisque/sebikotane": [
+   14.74075,
+   -17.13908
+  ],
+  "dakar/rufisque/sendou": [
+   14.67072,
+   -17.20459
+  ],
+  "dakar/rufisque/bambilor": [
+   14.80391,
+   -17.18404
+  ],
+  "dakar/rufisque/sangalkam": [
+   14.7793,
+   -17.22826
+  ],
+  "dakar/rufisque/yene": [
+   14.63908,
+   -17.17345
+  ],
+  "dakar/rufisque/tivaouane-peulh-niaga": [
+   14.80212,
+   -17.28313
+  ],
+  "thies/thies/thies-est": [
+   14.78127,
+   -16.9117
+  ],
+  "thies/thies/thies-nord": [
+   14.80502,
+   -16.9239
+  ],
+  "thies/thies/thies-ouest": [
+   14.78235,
+   -16.94188
+  ],
+  "thies/thies/pout": [
+   14.77022,
+   -17.06112
+  ],
+  "thies/thies/khombole": [
+   14.76054,
+   -16.6918
+  ],
+  "thies/mbour/mbour": [
+   14.42074,
+   -16.97148
+  ],
+  "thies/mbour/saly-portudal": [
+   14.44111,
+   -17.01483
+  ],
+  "thies/mbour/joal-fadiouth": [
+   14.15463,
+   -16.83269
+  ],
+  "thies/mbour/ngaparou": [
+   14.46352,
+   -17.05669
+  ],
+  "thies/mbour/somone": [
+   14.48571,
+   -17.0756
+  ],
+  "thies/mbour/popenguine-ndayane": [
+   14.55913,
+   -17.11401
+  ],
+  "thies/mbour/nguekhokh": [
+   14.51229,
+   -17.00468
+  ],
+  "thies/mbour/thiadiaye": [
+   14.42187,
+   -16.70282
+  ],
+  "thies/tivaouane/tivaouane": [
+   14.95,
+   -16.82064
+  ],
+  "thies/tivaouane/mboro": [
+   15.13598,
+   -16.88122
+  ],
+  "thies/tivaouane/mekhe": [
+   15.11381,
+   -16.63268
+  ],
+  "diourbel/diourbel/diourbel": [
+   14.65456,
+   -16.22782
+  ],
+  "diourbel/bambey/bambey": [
+   14.69418,
+   -16.45456
+  ],
+  "diourbel/mbacke/touba-mosquee": [
+   14.86714,
+   -15.8764
+  ],
+  "diourbel/mbacke/mbacke": [
+   14.80077,
+   -15.90917
+  ],
+  "saint-louis/saint-louis/saint-louis": [
+   16.02804,
+   -16.50487
+  ],
+  "saint-louis/saint-louis/mpal": [
+   15.91866,
+   -16.26895
+  ],
+  "saint-louis/dagana/dagana": [
+   16.51651,
+   -15.50684
+  ],
+  "saint-louis/dagana/richard-toll": [
+   16.46629,
+   -15.68845
+  ],
+  "saint-louis/podor/podor": [
+   16.67833,
+   -14.96496
+  ],
+  "kaolack/kaolack/kaolack": [
+   14.13881,
+   -16.07639
+  ],
+  "kaolack/kaolack/kahone": [
+   14.15876,
+   -16.03689
+  ],
+  "kaolack/kaolack/ndoffane": [
+   13.91898,
+   -15.93042
+  ],
+  "kaolack/guinguineo/guinguineo": [
+   14.26878,
+   -15.94739
+  ],
+  "kaolack/nioro-du-rip/nioro-du-rip": [
+   13.74049,
+   -15.77763
+  ],
+  "ziguinchor/ziguinchor/ziguinchor": [
+   12.56349,
+   -16.27246
+  ],
+  "ziguinchor/bignona/bignona": [
+   12.79922,
+   -16.23107
+  ],
+  "ziguinchor/oussouye/oussouye": [
+   12.48896,
+   -16.54328
+  ],
+  "fatick/fatick/fatick": [
+   14.33396,
+   -16.40422
+  ],
+  "fatick/foundiougne/foundiougne": [
+   14.12961,
+   -16.47127
+  ],
+  "fatick/gossas/gossas": [
+   14.49536,
+   -16.06727
+  ],
+  "kaffrine/kaffrine/kaffrine": [
+   14.10197,
+   -15.54843
+  ],
+  "kaffrine/birkelane/birkelane": [
+   14.12821,
+   -15.74694
+  ],
+  "kaffrine/koungheul/koungheul": [
+   13.98346,
+   -14.80691
+  ],
+  "kaffrine/malem-hodar/malem-hodar": [
+   14.08779,
+   -15.29191
+  ],
+  "kedougou/kedougou/kedougou": [
+   12.55708,
+   -12.18557
+  ],
+  "kedougou/salemata/salemata": [
+   12.63213,
+   -12.81787
+  ],
+  "kedougou/saraya/saraya": [
+   12.83425,
+   -11.755
+  ],
+  "kolda/kolda/kolda": [
+   12.89212,
+   -14.9401
+  ],
+  "kolda/medina-yoro-foulah/medina-yoro-foulah": [
+   13.29752,
+   -14.71638
+  ],
+  "kolda/velingara/velingara": [
+   13.15,
+   -14.11
+  ],
+  "louga/louga/louga": [
+   15.6186,
+   -16.2244
+  ],
+  "louga/kebemer/kebemer": [
+   15.37077,
+   -16.44621
+  ],
+  "louga/linguere/linguere": [
+   15.40213,
+   -15.08063
+  ],
+  "matam/matam/matam": [
+   15.65656,
+   -13.25592
+  ],
+  "matam/matam/ourossogui": [
+   15.60648,
+   -13.3211
+  ],
+  "matam/kanel/kanel": [
+   15.49103,
+   -13.17568
+  ],
+  "matam/ranerou-ferlo/ranerou": [
+   15.29808,
+   -13.96239
+  ],
+  "sedhiou/sedhiou/sedhiou": [
+   12.7099,
+   -15.55734
+  ],
+  "sedhiou/bounkiling/bounkiling": [
+   13.04086,
+   -15.69605
+  ],
+  "sedhiou/goudomp/goudomp": [
+   12.57294,
+   -15.87634
+  ],
+  "tambacounda/tambacounda/tambacounda": [
+   13.76926,
+   -13.66829
+  ],
+  "tambacounda/bakel/bakel": [
+   14.90497,
+   -12.45681
+  ],
+  "tambacounda/goudiry/goudiry": [
+   14.18149,
+   -12.71516
+  ],
+  "tambacounda/koumpentoum/koumpentoum": [
+   13.97965,
+   -14.56263
+  ]
+ },
+ "neighborhoods": {
+  "dakar/dakar/fann-point-e-amitie/fann-residence": [
+   14.68973,
+   -17.47086
+  ],
+  "dakar/dakar/fann-point-e-amitie/point-e": [
+   14.69648,
+   -17.46418
+  ],
+  "dakar/dakar/fann-point-e-amitie/amitie": [
+   14.70301,
+   -17.45869
+  ],
+  "dakar/dakar/hann-bel-air/hann": [
+   14.72209,
+   -17.43207
+  ],
+  "dakar/dakar/hann-bel-air/bel-air": [
+   14.70222,
+   -17.42847
+  ],
+  "dakar/dakar/mermoz-sacre-coeur/mermoz": [
+   14.71169,
+   -17.47211
+  ],
+  "dakar/dakar/mermoz-sacre-coeur/sacre-coeur": [
+   14.71272,
+   -17.4712
+  ],
+  "dakar/dakar/mermoz-sacre-coeur/pyrotechnie": [
+   14.7095,
+   -17.47149
+  ],
+  "dakar/dakar/ouakam/cite-avion": [
+   14.72223,
+   -17.48069
+  ],
+  "dakar/dakar/ouakam/mamelles": [
+   14.73116,
+   -17.5003
+  ],
+  "dakar/dakar/ngor/almadies": [
+   14.74485,
+   -17.51024
+  ]
+ }
+}

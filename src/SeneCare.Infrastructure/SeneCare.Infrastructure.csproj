@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Persistence\Seed\senegal-locations.json" />
+    <EmbeddedResource Include="Persistence\Seed\senegal-place-centers.json" />
   </ItemGroup>
 
   <ItemGroup>

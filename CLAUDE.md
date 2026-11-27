@@ -71,6 +71,10 @@ Finance + Super-admin : paiement déclaré ; client : paiement validé* / refus�
   (référentiel en base, seed avec Dakar, Thiès, Rufisque, Pikine, Guédiawaye,
   Mbour, Saint-Louis, Touba, Kaolack, Ziguinchor…) + point GPS sur carte.
   Le champ « point de repère » n'est plus demandé dans les formulaires (décision utilisateur), la colonne reste en base.
+  Centres des lieux (27/11/2026) : `Place.Center` (OpenStreetMap, `Seed/senegal-place-centers.json`, repris au
+  démarrage pour les lieux sans centre) ; la carte s'ouvre sur le quartier choisi (`sc:neighborhood`) ; un repère hors
+  du Sénégal ou loin du quartier (`PlaceArea` : 8 km quartier, 20 km commune, 150 km région) est signalé sur la carte
+  et refusé par `AddPropertyHandler`.
   Zones couvertes (décision du 24/11/2026) : l'admin ouvre / ferme régions et communes et ajoute des communes
   (`/admin/referentiel`, `ZoneManagement`) ; zone ouverte = région ET commune ouvertes (`Coverage`) ; ailleurs le
   quartier s'affiche « pas encore couvert », aucun nouveau logement (refusé aussi côté serveur) et « Prévenez-moi »

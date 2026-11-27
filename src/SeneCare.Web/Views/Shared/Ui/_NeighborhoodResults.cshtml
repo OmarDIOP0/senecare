@@ -3,6 +3,7 @@
     var field = ViewData["Field"] as string ?? string.Empty;
     var typed = Context.Request.Query["q"].ToString().Trim();
     var communes = ViewData["Communes"] as IReadOnlyList<SeneCare.Application.Locations.CommuneOption> ?? [];
+    static string Coordinate(double value) => value.ToString("0.#####", System.Globalization.CultureInfo.InvariantCulture);
 }
 @if (Model.Count == 0 && typed.Length >= 2)
 {
@@ -48,7 +49,10 @@
 @foreach (var option in Model.Where(o => o.Served))
 {
     <li role="option" aria-selected="false">
-        <button type="button" data-pick="@field" data-pick-id="@option.Id" data-pick-label="@option.Name (@option.Commune)"
+        @* data-area-*: the map opens there and warns about a pin far from it (map.js). *@
+        <button type="button" data-pick="@field" data-pick-id="@option.Id" data-pick-label="@option.Name (@option.Commune)" data-pick-name="@option.Name"
+                data-area-lat="@(option.Area is { } a1 ? Coordinate(a1.Center.Latitude) : null)" data-area-lng="@(option.Area is { } a2 ? Coordinate(a2.Center.Longitude) : null)"
+                data-area-radius="@(option.Area is { } a3 ? Coordinate(a3.RadiusKm) : null)" data-area-zoom="@option.Area?.Zoom"
                 class="flex min-h-cible w-full items-center gap-3 px-3 py-2 text-left text-charbon hover:bg-laterite-clair/60 focus-visible:bg-laterite-clair/60">
             <sc-icon name="map-pin" class="size-5 text-laterite" />
             <span>

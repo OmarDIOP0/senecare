@@ -22,6 +22,21 @@ public sealed class Coverage(IApplicationDbContext db)
          where n.Id == neighborhoodId && c.IsServed && r.IsServed
          select n.Id).AnyAsync(cancellationToken);
 
+    /// <summary>Where a home of this neighborhood can be pinned (null when no centre is known).</summary>
+    public async Task<PlaceArea?> AreaOfAsync(Guid neighborhoodId, CancellationToken cancellationToken = default)
+    {
+        var centers = await (
+                from n in db.Neighborhoods
+                join c in db.Communes on n.CommuneId equals c.Id
+                join d in db.Departments on c.DepartmentId equals d.Id
+                join r in db.Regions on d.RegionId equals r.Id
+                where n.Id == neighborhoodId
+                select new { Neighborhood = n.Center, Commune = c.Center, Region = r.Center })
+            .AsNoTracking()
+            .FirstOrDefaultAsync(cancellationToken);
+        return centers is null ? null : PlaceArea.Of(centers.Neighborhood, centers.Commune, centers.Region);
+    }
+
     public Task<bool> IsCommuneServedAsync(Guid communeId, CancellationToken cancellationToken = default) =>
         (from c in db.Communes
          join d in db.Departments on c.DepartmentId equals d.Id

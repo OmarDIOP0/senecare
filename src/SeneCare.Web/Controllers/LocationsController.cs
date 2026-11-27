@@ -33,7 +33,15 @@ public sealed class LocationsController(SearchNeighborhoodsHandler searchNeighbo
     {
         var result = await suggest.HandleAsync(new SuggestNeighborhoodCommand(User.GetUserId()!.Value, communeId, name), cancellationToken);
         return result.IsSuccess
-            ? Json(new { id = result.Value.Id, label = $"{result.Value.Name} ({result.Value.Commune})" })
+            ? Json(new
+            {
+                id = result.Value.Id,
+                label = $"{result.Value.Name} ({result.Value.Commune})",
+                name = result.Value.Name,
+                area = result.Value.Area is { } area
+                    ? new { lat = area.Center.Latitude, lng = area.Center.Longitude, radius = area.RadiusKm, zoom = area.Zoom }
+                    : null,
+            })
             : BadRequest(new { error = this.ErrorMessage(result.Error) });
     }
 }

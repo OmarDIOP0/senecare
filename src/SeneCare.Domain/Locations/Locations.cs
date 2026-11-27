@@ -25,6 +25,14 @@ public abstract class Place : Entity
     /// <summary>Stable URL-friendly key, unique among siblings (« sicap-liberte »).</summary>
     public string Slug { get; private set; }
 
+    /// <summary>
+    /// Approximate centre (OpenStreetMap), so the map opens on the place and a pin far away from it can be refused.
+    /// Null when unknown: the parent's centre is used.
+    /// </summary>
+    public GeoPoint? Center { get; private set; }
+
+    public void SetCenter(GeoPoint? center) => Center = center;
+
     public void Rename(string name) => Name = Guard.Required(name, "place.name", NameMaxLength);
 }
 

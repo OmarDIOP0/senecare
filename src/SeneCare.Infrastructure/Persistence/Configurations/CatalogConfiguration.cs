@@ -8,12 +8,25 @@ using SeneCare.Domain.Platform;
 
 namespace SeneCare.Infrastructure.Persistence.Configurations;
 
+/// <summary>Place centre in two nullable columns (center_latitude, center_longitude).</summary>
+internal static class PlaceCenter
+{
+    public static void Configure<TPlace>(EntityTypeBuilder<TPlace> builder)
+        where TPlace : Place =>
+        builder.OwnsOne(p => p.Center, g =>
+        {
+            g.Property(x => x.Latitude).HasColumnName("center_latitude");
+            g.Property(x => x.Longitude).HasColumnName("center_longitude");
+        });
+}
+
 internal sealed class RegionConfiguration : IEntityTypeConfiguration<Region>
 {
     public void Configure(EntityTypeBuilder<Region> builder)
     {
         builder.ToTable("regions");
         builder.Property(p => p.Name).HasMaxLength(Place.NameMaxLength);
+        PlaceCenter.Configure(builder);
         builder.HasIndex(p => p.Slug).IsUnique();
     }
 }
@@ -24,6 +37,7 @@ internal sealed class DepartmentConfiguration : IEntityTypeConfiguration<Departm
     {
         builder.ToTable("departments");
         builder.Property(p => p.Name).HasMaxLength(Place.NameMaxLength);
+        PlaceCenter.Configure(builder);
         builder.HasOne<Region>().WithMany().HasForeignKey(p => p.RegionId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(p => new { p.RegionId, p.Slug }).IsUnique();
     }
@@ -35,6 +49,7 @@ internal sealed class CommuneConfiguration : IEntityTypeConfiguration<Commune>
     {
         builder.ToTable("communes");
         builder.Property(p => p.Name).HasMaxLength(Place.NameMaxLength);
+        PlaceCenter.Configure(builder);
         builder.HasOne<Department>().WithMany().HasForeignKey(p => p.DepartmentId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(p => new { p.DepartmentId, p.Slug }).IsUnique();
     }
@@ -46,6 +61,7 @@ internal sealed class NeighborhoodConfiguration : IEntityTypeConfiguration<Neigh
     {
         builder.ToTable("neighborhoods");
         builder.Property(p => p.Name).HasMaxLength(Place.NameMaxLength);
+        PlaceCenter.Configure(builder);
         builder.HasOne<Commune>().WithMany().HasForeignKey(p => p.CommuneId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(p => new { p.CommuneId, p.Slug }).IsUnique();
         builder.Ignore(p => p.IsSuggested);

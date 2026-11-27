@@ -118,7 +118,8 @@ Finance + Super-admin : paiement déclaré ; client : paiement validé* / refus�
 - Pourquoi MVC + HTMX et pas un SPA lourd : rendu serveur rapide sur réseau faible,
   peu de JS, SEO pour les pages publiques. L'API sert la future app native.
 - Temps réel : SignalR (statut d'intervention, position technicien).
-- Carte : Leaflet + OpenStreetMap (gratuit, léger).
+- Carte : Leaflet + OpenStreetMap (gratuit, léger) ; bouton « Satellite / Plan » sur la carte du logement (imagerie
+  Esri World Imagery, gratuite avec mention ; plan par défaut, choix gardé dans localStorage `sc-map-layer`).
 - Logs : Serilog. Santé : HealthChecks. Configuration par environnement + secrets
   hors du code.
 - Performances (phase du 20/11/2026) : pages compressées Brotli/gzip (`WebPerformance`, sauf écrans connectés

@@ -1,5 +1,6 @@
 {
   "zap": "lightning",
+  "layers": "stack",
   "droplet": "drop",
   "cloud-rain": "cloud-rain",
   "brick-wall": "wall",

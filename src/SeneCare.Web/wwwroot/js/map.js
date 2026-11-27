@@ -13,10 +13,35 @@
     const start = lat.value && lng.value ? [Number(lat.value), Number(lng.value)] : null;
 
     const map = L.map(element, { zoomControl: true }).setView(start ?? DAKAR, start ? 17 : 12);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const plan = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "© OpenStreetMap",
-    }).addTo(map);
+    });
+    // Aerial view (Esri World Imagery, free with the credit): streets often have no name, the roof is easy to spot.
+    // Heavier on data than the plan, so the plan stays the default; the choice is remembered on this phone.
+    const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      maxNativeZoom: 18,
+      attribution: "Imagerie © Esri",
+    });
+    const layerButton = element.parentElement.querySelector("[data-map-layer]");
+    const remembered = (() => { try { return localStorage.getItem("sc-map-layer"); } catch { return null; } })();
+    const show = (aerial) => {
+      map.removeLayer(aerial ? plan : satellite);
+      (aerial ? satellite : plan).addTo(map);
+      if (layerButton) {
+        layerButton.querySelector("[data-map-layer-text]").textContent =
+          aerial ? layerButton.dataset.textPlan : layerButton.dataset.textSatellite;
+        layerButton.setAttribute("aria-pressed", String(aerial));
+      }
+      try { localStorage.setItem("sc-map-layer", aerial ? "satellite" : "plan"); } catch { /* private mode */ }
+    };
+    show(remembered === "satellite");
+    if (layerButton) {
+      layerButton.hidden = false;
+      L.DomEvent.disableClickPropagation(layerButton);
+      layerButton.addEventListener("click", () => show(!map.hasLayer(satellite)));
+    }
 
     let marker = start ? L.marker(start).addTo(map) : null;
 

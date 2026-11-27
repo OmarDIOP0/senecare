@@ -121,9 +121,14 @@
             <section aria-labelledby="carte-titre">
                 <h2 id="carte-titre" class="sc-label">@L["Property_Map"]</h2>
                 <p class="sc-aide">@L["Property_Map_Hint"]</p>
-                <div class="isolate mt-1.5 overflow-hidden rounded-md border border-ligne">
+                <div class="relative isolate mt-1.5 overflow-hidden rounded-md border border-ligne">
                     <div id="carte" class="h-56 bg-sable" data-map data-lat-input="Property_Latitude" data-lng-input="Property_Longitude"
                          role="application" aria-label="@L["Property_Map"]"></div>
+                    @* Plan / Satellite (map.js): on the aerial view the person recognises the roof. *@
+                    <button type="button" hidden data-map-layer data-text-satellite="@L["Map_Satellite"]" data-text-plan="@L["Map_Plan"]"
+                            class="sc-tap absolute top-2.5 right-2.5 z-[1000] inline-flex items-center gap-1.5 rounded-full border border-ligne bg-surface px-3.5 text-sm font-semibold text-charbon shadow-md">
+                        <sc-icon name="layers" class="size-4 text-laterite" /><span data-map-layer-text>@L["Map_Satellite"]</span>
+                    </button>
                 </div>
                 <button type="button" class="sc-btn-secondaire mt-2" data-map-locate data-text-locating="@L["Property_Locating"]" data-text-denied="@L["Property_Locate_Denied"]" data-text-blocked="@L["Property_Locate_Blocked"]" data-text-off="@L["Property_Locate_Off"]" data-text-timeout="@L["Property_Locate_Timeout"]">
                     <sc-icon name="locate-fixed" />@L["Property_Locate"]

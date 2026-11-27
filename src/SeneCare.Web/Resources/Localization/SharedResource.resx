@@ -1633,4 +1633,6 @@
   <data name="Property_Map_Far" xml:space="preserve"><value>Ce repère est loin du quartier {0}. Vérifiez la position : touchez la carte à l'endroit de la maison.</value></data>
   <data name="Property_Map_Abroad" xml:space="preserve"><value>Ce repère n'est pas au Sénégal. Touchez la carte à l'endroit de la maison.</value></data>
   <data name="Error_address_far_from_neighborhood" xml:space="preserve"><value>Le repère sur la carte est loin du quartier choisi. Vérifiez la position de la maison.</value></data>
+  <data name="Map_Satellite" xml:space="preserve"><value>Satellite</value></data>
+  <data name="Map_Plan" xml:space="preserve"><value>Plan</value></data>
 </root>

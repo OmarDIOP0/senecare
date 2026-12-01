@@ -5,7 +5,8 @@
   "scripts": {
     "capture:ep": "node scripts/capture.mjs",
     "render:ep": "node scripts/render.mjs",
-    "studio": "remotion studio src/index.ts"
+    "studio": "remotion studio src/index.ts",
+    "render:ad": "node scripts/render-ad.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.546",

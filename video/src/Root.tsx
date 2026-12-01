@@ -3,6 +3,8 @@ import { cancelRender, Composition, continueRender, delayRender, staticFile } fr
 import { EpisodeVideo, type EpisodeProps } from "./Episode";
 import { EPISODES } from "./episodes";
 import { FPS, HEIGHT, timeline, WIDTH } from "./timeline";
+import { AdCover, AdVideo, cutOf, type AdProps } from "./ad/AdVideo";
+import { adTimeline } from "./ad/adTimeline";
 
 // The app's own fonts (public/brand), loaded before any frame is rendered.
 const fonts: [string, string, string][] = [
@@ -23,8 +25,11 @@ Promise.all(
   .catch((err) => cancelRender(err));
 
 const defaults: EpisodeProps = { ep: "01", voice: [], screens: {}, music: null };
+const adDefaults: AdProps = { cut: "full", variant: "A", format: "vertical", voice: {}, screens: {}, music: null };
+const adLength = ({ props }: { props: AdProps }) => ({ durationInFrames: Math.ceil(adTimeline(cutOf(props), props.voice).total * FPS) });
 
 export const Root: React.FC = () => (
+  <>
   <Composition
     id="Episode"
     component={EpisodeVideo}
@@ -37,4 +42,10 @@ export const Root: React.FC = () => (
       durationInFrames: Math.ceil(timeline(EPISODES[props.ep], props.voice).total * FPS),
     })}
   />
+    {/* SENECARE ad (ads/ad.ts): 9:16 for Reels / TikTok / Shorts, 1:1 for the feeds, and their covers. */}
+    <Composition id="Ad" component={AdVideo} fps={FPS} width={WIDTH} height={HEIGHT} durationInFrames={FPS * 45} defaultProps={adDefaults} calculateMetadata={adLength} />
+    <Composition id="AdSquare" component={AdVideo} fps={FPS} width={WIDTH} height={WIDTH} durationInFrames={FPS * 45} defaultProps={{ ...adDefaults, format: "square" }} calculateMetadata={adLength} />
+    <Composition id="AdCover" component={AdCover} fps={FPS} width={WIDTH} height={HEIGHT} durationInFrames={1} defaultProps={{ variant: "A", format: "vertical" as const, screens: {} }} />
+    <Composition id="AdCoverSquare" component={AdCover} fps={FPS} width={WIDTH} height={WIDTH} durationInFrames={1} defaultProps={{ variant: "A", format: "square" as const, screens: {} }} />
+  </>
 );

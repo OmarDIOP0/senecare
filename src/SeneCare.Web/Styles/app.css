@@ -384,6 +384,56 @@
     background: linear-gradient(90deg, var(--sourdine) 0%, var(--surface) 50%, var(--sourdine) 100%) 0 0 / 200% 100%;
   }
 
+  /* ---- Maps (js/senemap.js, MapLibre) -------------------------------------- */
+  /* While the map arrives on a slow network: the skeleton, in the map's own colours. */
+  .sc-map-chargement {
+    @apply animate-shimmer;
+    background: linear-gradient(90deg, #efe8dc 0%, #f6f1ea 50%, #efe8dc 100%) 0 0 / 200% 100%;
+  }
+  /* No WebGL, or the style did not load: a message in place of the map. */
+  .sc-map-message { @apply grid h-full place-items-center p-6 text-center text-[15px] text-charbon-doux; }
+  /* The pin fixed in the middle (its tip on the centre of the map): the person moves the map under it. */
+  .sc-map-pin {
+    @apply pointer-events-none absolute top-1/2 left-1/2 z-10;
+    width: 34px;
+    height: 46px;
+    margin: -46px 0 0 -17px;
+    background: no-repeat center / contain
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cpath d='M17 1C8.2 1 1 8 1 16.7 1 28.3 17 45 17 45s16-16.7 16-28.3C33 8 25.8 1 17 1z' fill='%23D9541E' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='17' cy='16.5' r='6' fill='%23fff'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 4px 6px rgb(19 34 43 / 0.35));
+  }
+  /* The technician: an orange dot with a pulsing halo; greyed when the position is old. */
+  .sc-map-tech {
+    @apply relative size-[22px] rounded-full border-[3px] border-white;
+    background: #d9541e;
+    box-shadow: 0 2px 6px rgb(19 34 43 / 0.35);
+  }
+  .sc-map-tech::after {
+    content: "";
+    @apply absolute -inset-[3px] rounded-full;
+    background: rgb(217 84 30 / 0.45);
+    animation: sc-halo 1.8s ease-out infinite;
+  }
+  .sc-map-tech-ancien { background: #8a8f93; }
+  .sc-map-tech-ancien::after { animation: none; opacity: 0; }
+  @keyframes sc-halo {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(3); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-map-tech::after { animation: none; opacity: 0; }
+  }
+  /* The house: Atlantic blue disc, sun-yellow roof. */
+  .sc-map-maison {
+    @apply grid size-9 place-items-center rounded-full border-2 border-white;
+    background: #12324a;
+    box-shadow: 0 2px 6px rgb(19 34 43 / 0.35);
+  }
+  .sc-map-suggestion {
+    @apply flex min-h-cible w-full cursor-pointer items-center px-3 py-2 text-left text-[15px] text-charbon hover:bg-laterite-clair/60 focus-visible:bg-laterite-clair/60;
+  }
+  .maplibregl-ctrl-attrib { font-size: 11px; }
+
   /* ---- Former decorative masks: replaced by .sc-bande -------------------- */
   .sc-motif { display: none; }
 

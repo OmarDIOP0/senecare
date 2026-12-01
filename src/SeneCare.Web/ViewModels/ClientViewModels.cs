@@ -27,6 +27,9 @@ public sealed class PropertyFormModel
     public string? Landmark { get; set; }
 
     public string? Details { get; set; }
+
+    /// <summary>Approximate address of the map point (filled by the map, editable).</summary>
+    public string? AddressText { get; set; }
 }
 
 /// <summary>The 3-step report form.</summary>

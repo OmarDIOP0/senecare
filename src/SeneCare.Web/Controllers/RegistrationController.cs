@@ -123,7 +123,7 @@ public sealed class RegistrationController(
                 new AddPropertyCommand(
                     userId, property.Kind, property.Name, property.NeighborhoodId,
                     PropertyFormModel.ParseCoordinate(property.Latitude), PropertyFormModel.ParseCoordinate(property.Longitude),
-                    property.Landmark, property.Details, [.. photos.Select(p => new UploadedFile(p.OpenReadStream(), p.Length))]),
+                    property.Landmark, property.Details, [.. photos.Select(p => new UploadedFile(p.OpenReadStream(), p.Length))], property.AddressText),
                 cancellationToken);
             if (added.IsSuccess)
             {

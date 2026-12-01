@@ -9,9 +9,8 @@
     var selectedPlan = Model.PlanCode ?? homePlans.FirstOrDefault()?.Code;
 }
 @section Head {
-    @* The map of step 3 (Leaflet, about 45 KB): only on this page. *@
-    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" asp-append-version="true" />
-    <script src="~/lib/leaflet/leaflet.js" asp-append-version="true" defer></script>
+    @* The map of step 3: MapLibre loads only when that step shows (js/senemap.js). *@
+    <partial name="Ui/_MapAssets" />
     <script src="~/js/map.js" asp-append-version="true" defer></script>
 }
 
@@ -118,26 +117,11 @@
 
             <partial name="Ui/_NeighborhoodPicker" model='new NeighborhoodPickerModel("Property.NeighborhoodId", Model.Property.NeighborhoodId, Model.Property.NeighborhoodLabel)' />
 
-            <section aria-labelledby="carte-titre">
-                <h2 id="carte-titre" class="sc-label">@L["Property_Map"]</h2>
-                <p class="sc-aide">@L["Property_Map_Hint"]</p>
-                <div class="relative isolate mt-1.5 overflow-hidden rounded-md border border-ligne">
-                    <div id="carte" class="h-56 bg-sable" data-map data-lat-input="Property_Latitude" data-lng-input="Property_Longitude"
-                         role="application" aria-label="@L["Property_Map"]"></div>
-                    @* Plan / Satellite (map.js): on the aerial view the person recognises the roof. *@
-                    <button type="button" hidden data-map-layer data-text-satellite="@L["Map_Satellite"]" data-text-plan="@L["Map_Plan"]"
-                            class="sc-tap absolute top-2.5 right-2.5 z-[1000] inline-flex items-center gap-1.5 rounded-full border border-ligne bg-surface px-3.5 text-sm font-semibold text-charbon shadow-md">
-                        <sc-icon name="layers" class="size-4 text-laterite" /><span data-map-layer-text>@L["Map_Satellite"]</span>
-                    </button>
-                </div>
-                <button type="button" class="sc-btn-secondaire mt-2" data-map-locate data-text-locating="@L["Property_Locating"]" data-text-denied="@L["Property_Locate_Denied"]" data-text-blocked="@L["Property_Locate_Blocked"]" data-text-off="@L["Property_Locate_Off"]" data-text-timeout="@L["Property_Locate_Timeout"]">
-                    <sc-icon name="locate-fixed" />@L["Property_Locate"]
-                </button>
-                @* Pin far from the chosen neighborhood, or outside Senegal (map.js); the server refuses it as well. *@
-                <p class="sc-error mt-2" role="alert" hidden data-map-warning data-text-far="@L["Property_Map_Far"]" data-text-abroad="@L["Property_Map_Abroad"]"></p>
+            <div>
+                <partial name="Ui/_HomeMap" model='new HomeMapModel("Property.", "Property_Map_Hint", "h-64", Model.Property.AddressText, !string.IsNullOrEmpty(Model.Property.Latitude))' />
                 <input type="hidden" asp-for="Property.Latitude" data-required-message="@L["Error_address_locate"]" data-required-focus="#carte" />
                 <input type="hidden" asp-for="Property.Longitude" />
-            </section>
+            </div>
 
 
             <partial name="Ui/_PhotoUploader" model='new PhotoUploaderModel("photos", L["Register_PlacePhotos"].Value, 6)' />

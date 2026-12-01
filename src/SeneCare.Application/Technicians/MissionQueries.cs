@@ -221,7 +221,10 @@ public sealed class MissionQueries(IApplicationDbContext db, TechnicianAccess te
 
         var byProperty = rows.ToDictionary(
             r => r.Id,
-            r => new Place(r.Name, $"{r.Neighborhood}, {r.Commune}", r.Address.Landmark, r.Address.Details, r.Address.Location?.Latitude, r.Address.Location?.Longitude));
+            r => new Place(
+                r.Name, $"{r.Neighborhood}, {r.Commune}", r.Address.Landmark,
+                string.Join(" · ", new[] { r.Address.Text, r.Address.Details }.Where(t => !string.IsNullOrWhiteSpace(t))) is { Length: > 0 } where ? where : null,
+                r.Address.Location?.Latitude, r.Address.Location?.Longitude));
         var firstSite = rows.GroupBy(r => r.AccountId).ToDictionary(g => g.Key, g => byProperty[g.First().Id]);
         return new Places(byProperty, firstSite);
     }

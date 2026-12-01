@@ -74,7 +74,8 @@ public sealed class AdminDispatchTests(WebAppFixture app)
         var calendar = WebUtility.HtmlDecode(await dispatcher.GetStringAsync(new Uri($"/admin/dispatch/calendrier?semaine={tomorrow:yyyy-MM-dd}", UriKind.Relative)));
         Assert.Contains($"/admin/dispatch/{requestId}", calendar, StringComparison.Ordinal);
         Assert.Contains(technicianName, calendar, StringComparison.Ordinal);
-        Assert.Equal(HttpStatusCode.OK, (await dispatcher.GetAsync(new Uri("/admin/dispatch/carte", UriKind.Relative))).StatusCode);
+        // The dispatcher map was removed (user decision of 01/12/2026).
+        Assert.Equal(HttpStatusCode.NotFound, (await dispatcher.GetAsync(new Uri("/admin/dispatch/carte", UriKind.Relative))).StatusCode);
     }
 
     [DatabaseFact]

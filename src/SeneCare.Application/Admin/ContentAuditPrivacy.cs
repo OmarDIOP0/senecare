@@ -162,7 +162,7 @@ public sealed class PersonalDataService(IApplicationDbContext db, IIdentityServi
             new { user.Id, Phone = user.PhoneNumber.E164, user.FullName, user.Email, Language = user.Language.ToString(), user.CreatedAt, user.IsActive, Roles = user.Roles.Select(r => r.Role.ToString()) },
             [.. user.Consents.Select(c => (object)new { Type = c.Type.ToString(), c.PolicyVersion, c.GivenAt, c.WithdrawnAt })],
             [.. accounts.Select(a => (object)new { a.Id, Kind = a.Kind.ToString(), a.DisplayName, a.Ninea, a.CreatedAt, Role = a.FindMember(userId)!.Role.ToString() })],
-            [.. properties.Select(p => (object)new { p.Id, p.Name, Kind = p.Kind.ToString(), p.Address.Landmark, p.Address.Details, p.Address.Location?.Latitude, p.Address.Location?.Longitude, p.CreatedAt })],
+            [.. properties.Select(p => (object)new { p.Id, p.Name, Kind = p.Kind.ToString(), p.Address.Landmark, p.Address.Details, AddressText = p.Address.Text, p.Address.Location?.Latitude, p.Address.Location?.Longitude, p.CreatedAt })],
             [.. requests.Select(r => (object)new
             {
                 r.Number,

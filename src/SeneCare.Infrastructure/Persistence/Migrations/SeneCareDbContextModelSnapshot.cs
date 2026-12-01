@@ -1948,6 +1948,11 @@ namespace SeneCare.Infrastructure.Persistence.Migrations
                                 .HasColumnType("uniqueidentifier")
                                 .HasColumnName("neighborhood_id");
 
+                            b1.Property<string>("Text")
+                                .HasMaxLength(300)
+                                .HasColumnType("nvarchar(300)")
+                                .HasColumnName("address_text");
+
                             b1.HasKey("PropertyId");
 
                             b1.HasIndex("NeighborhoodId")

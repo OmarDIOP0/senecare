@@ -26,10 +26,11 @@ writeFileSync(
 mkdirSync("wwwroot/lib", { recursive: true });
 copyFileSync("node_modules/htmx.org/dist/htmx.min.js", "wwwroot/lib/htmx.min.js");
 
-// Leaflet (map of the « Mes logements » form only).
-mkdirSync("wwwroot/lib/leaflet/images", { recursive: true });
-for (const file of ["leaflet.js", "leaflet.css", "images/marker-icon.png", "images/marker-icon-2x.png", "images/marker-shadow.png"]) {
-  copyFileSync(`node_modules/leaflet/dist/${file}`, `wwwroot/lib/leaflet/${file}`);
+// MapLibre (vector maps: the home's position, the technician on the way). Loaded on demand by js/senemap.js,
+// only when a map shows, never with the first page.
+mkdirSync("wwwroot/lib/maplibre", { recursive: true });
+for (const file of ["maplibre-gl.js", "maplibre-gl.css"]) {
+  copyFileSync(`node_modules/maplibre-gl/dist/${file}`, `wwwroot/lib/maplibre/${file}`);
 }
 
 // SignalR client (live technician position, loaded only on the pages that track it).

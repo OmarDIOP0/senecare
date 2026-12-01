@@ -84,6 +84,7 @@ public static class DependencyInjection
         services.AddScoped<AssignmentHandler>();
         services.AddScoped<DiagnosticFieldHandler>();
         services.AddScoped<PositionSharing>();
+        services.AddScoped<Maps.TechnicianRoute>();
 
         services.AddScoped<AdminDashboardQuery>();
         services.AddScoped<DispatchQueries>();

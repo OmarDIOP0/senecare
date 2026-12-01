@@ -1,0 +1,9 @@
+@inject Microsoft.Extensions.Options.IOptions<SeneCare.Application.Maps.MapOptions> MapSettings
+@* Maps (js/senemap.js): the style address (Map:StyleUrl) and MapLibre's versioned files. MapLibre (≈ 250 kB) is not
+   loaded here: senemap.js fetches it only when a map is about to show. *@
+<meta name="sc-map-style" content="@MapSettings.Value.StyleUrl" />
+<template id="sc-maplibre">
+    <script src="~/lib/maplibre/maplibre-gl.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/lib/maplibre/maplibre-gl.css" asp-append-version="true" />
+</template>
+<script src="~/js/senemap.js" asp-append-version="true" defer></script>

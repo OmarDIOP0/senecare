@@ -57,11 +57,35 @@ public sealed class PlaceAreaTests(WebAppFixture app)
             Assert.False(await db.Properties.AnyAsync(p => p.Name == name));
         }
 
-        var accepted = await AddHomeAsync(customer, "Maison " + Guid.NewGuid().ToString("N")[..6], almadies, "14.7456", "-17.5130");
+        // Accepted, with the address the map proposed (edited by the person).
+        var kept = "Maison " + Guid.NewGuid().ToString("N")[..6];
+        var accepted = await AddHomeAsync(customer, kept, almadies, "14.7456", "-17.5130", "Route de Ngor, Almadies, Dakar");
         Assert.Equal(HttpStatusCode.Redirect, accepted.StatusCode);
+        await using (var db = app.Database.CreateContext())
+        {
+            Assert.Equal("Route de Ngor, Almadies, Dakar", (await db.Properties.SingleAsync(p => p.Name == kept)).Address.Text);
+        }
     }
 
-    private static async Task<HttpResponseMessage> AddHomeAsync(HttpClient client, string name, Guid neighborhoodId, string lat, string lng) =>
+    [DatabaseFact]
+    public async Task Addresses_and_routes_are_for_signed_in_people_and_their_own_requests_only()
+    {
+        var anonymous = app.CreateClient();
+        foreach (var url in new[] { "/api/geocode?q=Ouakam", "/api/geocode/inverse?lat=14.72&lng=-17.48", $"/api/route?request={Guid.NewGuid()}" })
+        {
+            var response = await anonymous.GetAsync(new Uri(url, UriKind.Relative));
+            Assert.NotEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        // Signed in, but not the customer of that request (and no key in tests): nothing.
+        var someone = app.CreateClient();
+        await someone.SignInAsync(app.Messages, TestData.NewPhone());
+        Assert.Equal(HttpStatusCode.NoContent, (await someone.GetAsync(new Uri($"/api/route?request={Guid.NewGuid()}", UriKind.Relative))).StatusCode);
+        // The development fake technician does not exist outside development.
+        Assert.NotEqual(HttpStatusCode.NoContent, (await someone.PostAsync(new Uri("/api/dev/position", UriKind.Relative), null)).StatusCode);
+    }
+
+    private static async Task<HttpResponseMessage> AddHomeAsync(HttpClient client, string name, Guid neighborhoodId, string lat, string lng, string address = "") =>
         await client.SubmitMultipartAsync("/logements/nouveau", "/logements/nouveau", new Dictionary<string, string>
         {
             ["Kind"] = "House",
@@ -69,5 +93,6 @@ public sealed class PlaceAreaTests(WebAppFixture app)
             ["NeighborhoodId"] = neighborhoodId.ToString(),
             ["Latitude"] = lat,
             ["Longitude"] = lng,
+            ["AddressText"] = address,
         }, [("photos", "facade.png", Png)]);
 }

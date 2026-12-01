@@ -13,8 +13,7 @@
 @section Head {
     @if (onTheWay)
     {
-        <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" asp-append-version="true" />
-        <script src="~/lib/leaflet/leaflet.js" asp-append-version="true" defer></script>
+        <partial name="Ui/_MapAssets" />
     }
 }
 @section Scripts {
@@ -63,7 +62,8 @@
     </section>
 }
 
-@if (s.Technician is { } tech && s.IsOpen)
+@* On the way, the technician's card is the banner under the map. *@
+@if (s.Technician is { } tech && s.IsOpen && !onTheWay)
 {
     <section class="sc-carte mt-6" aria-labelledby="tech-titre">
         <h2 id="tech-titre" class="font-semibold">@L["Request_YourTechnician"]</h2>
@@ -80,11 +80,35 @@
     <section class="sc-carte mt-4 @(onTheWay ? "" : "hidden")" aria-labelledby="suivi-titre" data-tracking data-hub="/hubs/suivi" data-request="@s.Id"
              data-lat="@d.PropertyLocation?.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)"
              data-lng="@d.PropertyLocation?.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-             data-text-live="@L["Tracking_Live"]">
+             data-text-live="@L["Tracking_Live"]" data-text-stale="@L["Tracking_Stale"]" data-text-eta="@L["Tracking_Eta"]">
         <h2 id="suivi-titre" class="font-semibold">@L["Tracking_Title"]</h2>
         <p class="sc-texte-doux mt-1" data-tracking-status role="status">@L["Tracking_Waiting"]</p>
-        @* isolate: Leaflet layers stay below the tab bar. *@
-        <div class="isolate mt-3 h-56 overflow-hidden rounded-md" data-tracking-map hidden></div>
+        @* isolate: the map's layers stay below the tab bar. *@
+        <div class="relative isolate mt-3 overflow-hidden rounded-md">
+            <div class="h-72" data-tracking-map hidden data-text-no-webgl="@L["Map_NoWebgl_Tracking"]" data-text-map-error="@L["Map_Error"]"
+                 role="application" aria-label="@L["Tracking_Title"]"></div>
+            <button type="button" hidden data-tracking-recenter
+                    class="sc-tap absolute right-2.5 bottom-8 z-10 inline-flex items-center gap-1.5 rounded-full border border-ligne bg-surface px-3.5 text-sm font-semibold text-charbon shadow-md">
+                <sc-icon name="locate-fixed" class="size-4 text-laterite" />@L["Tracking_Recenter"]
+            </button>
+        </div>
+        @if (s.Technician is { } onTheWayTech)
+        {
+            @* The banner: who comes, where he is, how long; call or WhatsApp. *@
+            <div class="mt-3 rounded-md bg-sourdine p-3">
+                <div class="flex items-center gap-3">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-laterite-clair"><sc-icon name="wrench" class="text-laterite" /></span>
+                    <div class="min-w-0">
+                        <p class="font-semibold">@onTheWayTech.Name</p>
+                        <p class="text-sm text-laterite">@L["Status_OnTheWay"]<span data-tracking-eta></span></p>
+                    </div>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                    <a href="tel:@onTheWayTech.PhoneE164" class="sc-btn-secondaire"><sc-icon name="phone" />@L["Card_Call"]</a>
+                    <a href="https://wa.me/@onTheWayTech.PhoneE164.TrimStart('+')" class="sc-btn-whatsapp" rel="noopener"><sc-icon name="message-circle" />WhatsApp</a>
+                </div>
+            </div>
+        }
     </section>
 }
 
@@ -223,6 +247,11 @@
                 <form method="post" asp-action="Simulate" asp-route-id="@s.Id" asp-route-step="@step">
                     <button type="submit" class="sc-btn-secondaire min-h-10 text-sm">@L["Simulation_" + step]</button>
                 </form>
+            }
+            @if (onTheWay)
+            {
+                @* A fake technician driving to the house through Ouakam (tracking.js → /api/dev/position). *@
+                <button type="button" class="sc-btn-secondaire min-h-10 text-sm" data-fake-drive>Faire rouler le technicien</button>
             }
         </div>
     </section>

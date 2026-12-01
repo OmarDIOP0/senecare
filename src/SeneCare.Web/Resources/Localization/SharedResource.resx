@@ -298,13 +298,13 @@
   <data name="Property_Name" xml:space="preserve"><value>Nom du logement</value></data>
   <data name="Property_Name_Placeholder" xml:space="preserve"><value>Ex. : Maison de Yoff, Villa des Almadies</value></data>
   <data name="Property_Map" xml:space="preserve"><value>Position sur la carte</value></data>
-  <data name="Property_Map_Hint" xml:space="preserve"><value>Placez le repère sur la maison : c'est ce qui permet au technicien de la trouver. Touchez la carte, ou utilisez votre position si vous y êtes.</value></data>
+  <data name="Property_Map_Hint" xml:space="preserve"><value>Placez le repère sur la maison : c'est ce qui permet au technicien de la trouver. Déplacez la carte sous le repère, cherchez l'adresse, ou utilisez votre position si vous y êtes.</value></data>
   <data name="Property_Locate" xml:space="preserve"><value>Utiliser ma position</value></data>
   <data name="Property_Locating" xml:space="preserve"><value>Localisation…</value></data>
-  <data name="Property_Locate_Denied" xml:space="preserve"><value>Position indisponible. Touchez la carte à la place.</value></data>
-  <data name="Property_Locate_Blocked" xml:space="preserve"><value>La localisation est bloquée pour SeneCare. Touchez le cadenas à côté de l'adresse du site, autorisez « Position », puis réessayez. Ou touchez la carte.</value></data>
-  <data name="Property_Locate_Off" xml:space="preserve"><value>La localisation de votre téléphone est désactivée. Activez-la dans les réglages rapides, puis réessayez. Ou touchez la carte.</value></data>
-  <data name="Property_Locate_Timeout" xml:space="preserve"><value>Position introuvable pour l'instant (à l'intérieur, le GPS capte mal). Réessayez près d'une fenêtre, ou touchez la carte.</value></data>
+  <data name="Property_Locate_Denied" xml:space="preserve"><value>Position indisponible. Déplacez la carte sous le repère à la place.</value></data>
+  <data name="Property_Locate_Blocked" xml:space="preserve"><value>La localisation est bloquée pour SeneCare. Touchez le cadenas à côté de l'adresse du site, autorisez « Position », puis réessayez. Ou déplacez la carte sous le repère.</value></data>
+  <data name="Property_Locate_Off" xml:space="preserve"><value>La localisation de votre téléphone est désactivée. Activez-la dans les réglages rapides, puis réessayez. Ou déplacez la carte sous le repère.</value></data>
+  <data name="Property_Locate_Timeout" xml:space="preserve"><value>Position introuvable pour l'instant (à l'intérieur, le GPS capte mal). Réessayez près d'une fenêtre, ou déplacez la carte sous le repère.</value></data>
   <data name="Property_Landmark" xml:space="preserve"><value>Point de repère</value></data>
   <data name="Property_Landmark_Placeholder" xml:space="preserve"><value>Ex. : derrière la mosquée, portail vert</value></data>
   <data name="Property_Landmark_Hint" xml:space="preserve"><value>Ce que le technicien voit en arrivant : mosquée, boutique, école, couleur du portail…</value></data>
@@ -1079,7 +1079,7 @@
   <data name="Invoice_Col_Amount" xml:space="preserve"><value>Montant</value></data>
   <data name="Site_Kind" xml:space="preserve"><value>Type de site</value></data>
   <data name="Site_Name" xml:space="preserve"><value>Nom du site</value></data>
-  <data name="Site_Map_Hint" xml:space="preserve"><value>Placez le repère sur le site : c'est ce qui permet au technicien de le trouver. Touchez la carte, ou utilisez votre position si vous y êtes.</value></data>
+  <data name="Site_Map_Hint" xml:space="preserve"><value>Placez le repère sur le site : c'est ce qui permet au technicien de le trouver. Déplacez la carte sous le repère, cherchez l'adresse, ou utilisez votre position si vous y êtes.</value></data>
   <data name="Site_Photos" xml:space="preserve"><value>Photos du site (facultatif)</value></data>
   <data name="Site_Save" xml:space="preserve"><value>Enregistrer le site</value></data>
   <data name="Site_Name_Placeholder" xml:space="preserve"><value>Ex. : Siège Plateau, Agence de Thiès</value></data>
@@ -1635,4 +1635,19 @@
   <data name="Error_address_far_from_neighborhood" xml:space="preserve"><value>Le repère sur la carte est loin du quartier choisi. Vérifiez la position de la maison.</value></data>
   <data name="Map_Satellite" xml:space="preserve"><value>Satellite</value></data>
   <data name="Map_Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="Map_Search_Label" xml:space="preserve"><value>Rechercher une adresse</value></data>
+  <data name="Map_Search_Placeholder" xml:space="preserve"><value>Rechercher une adresse ou un lieu</value></data>
+  <data name="Map_Search_None" xml:space="preserve"><value>Aucune adresse trouvée. Déplacez la carte sous le repère.</value></data>
+  <data name="Map_MoveHint" xml:space="preserve"><value>Déplacez la carte pour mettre le repère sur la maison.</value></data>
+  <data name="Map_NoWebgl" xml:space="preserve"><value>Ce téléphone ne peut pas afficher la carte. Touchez « Utiliser ma position » depuis la maison, ou écrivez l'adresse ci-dessous.</value></data>
+  <data name="Map_NoWebgl_Tracking" xml:space="preserve"><value>Ce téléphone ne peut pas afficher la carte. Le statut ci-dessus reste à jour.</value></data>
+  <data name="Map_Error" xml:space="preserve"><value>La carte ne se charge pas (réseau lent ?). Réessayez dans un instant.</value></data>
+  <data name="Property_AddressText" xml:space="preserve"><value>Adresse (approximative)</value></data>
+  <data name="Property_AddressText_Placeholder" xml:space="preserve"><value>Ex. : Rue OKM-12, Ouakam, Dakar</value></data>
+  <data name="Property_AddressText_Hint" xml:space="preserve"><value>Proposée à partir de la carte. Corrigez-la si besoin.</value></data>
+  <data name="Tracking_Stale" xml:space="preserve"><value>Dernière position il y a {0} min.</value></data>
+  <data name="Tracking_Eta" xml:space="preserve"><value> · ≈ {0} min · {1}</value></data>
+  <data name="Tracking_Recenter" xml:space="preserve"><value>Recentrer</value></data>
+  <data name="Tech_KeepOpen" xml:space="preserve"><value>Gardez l'application ouverte pendant le trajet : sinon le client ne vous voit plus.</value></data>
+  <data name="Error_address_text" xml:space="preserve"><value>L'adresse est trop longue (300 caractères au plus).</value></data>
 </root>

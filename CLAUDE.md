@@ -118,8 +118,16 @@ Finance + Super-admin : paiement déclaré ; client : paiement validé* / refus�
 - Pourquoi MVC + HTMX et pas un SPA lourd : rendu serveur rapide sur réseau faible,
   peu de JS, SEO pour les pages publiques. L'API sert la future app native.
 - Temps réel : SignalR (statut d'intervention, position technicien).
-- Carte : Leaflet + OpenStreetMap (gratuit, léger) ; bouton « Satellite / Plan » sur la carte du logement (imagerie
-  Esri World Imagery, gratuite avec mention ; plan par défaut, choix gardé dans localStorage `sc-map-layer`).
+- Carte (décision du 01/12/2026) : MapLibre (npm `maplibre-gl`, copié dans `wwwroot/lib/maplibre`, chargé à la demande
+  par `js/senemap.js` seulement quand une carte s'affiche, jamais en précache), tuiles vectorielles OpenFreeMap
+  `Map:StyleUrl` (Positron recoloré couche par couche aux couleurs SeneCare, POI masqués ; plus tard notre PMTiles), pas de
+  rotation ni d'inclinaison, message de repli sans WebGL. Bouton « Satellite / Plan » (Esri World Imagery). Leaflet retiré,
+  carte du dispatcher supprimée (décision utilisateur). Logement (`js/map.js`, `Ui/_HomeMap`) : pin fixe au centre, recherche
+  et adresse du point par `/api/geocode` (Nominatim côté serveur, 1 requête/s, Sénégal, cache 1 jour) → `properties.address_text`
+  (modifiable). Suivi (`js/tracking.js`) : itinéraire `/api/route` (OpenRouteService `api.heigit.org`, clé
+  `OpenRouteService:ApiKey` côté serveur seulement, recalcul si écart > 80 m ou toutes les 2 min, `TechnicianRoute`),
+  ETA / distance, « Recentrer », « Dernière position il y a X min » après 2 min. Technicien : position toutes les 5–10 s ou
+  > 20 m, Wake Lock, arrêt à l'arrivée. Dev : « Faire rouler le technicien » (simulateur, `/api/dev/position`).
 - Logs : Serilog. Santé : HealthChecks. Configuration par environnement + secrets
   hors du code.
 - Performances (phase du 20/11/2026) : pages compressées Brotli/gzip (`WebPerformance`, sauf écrans connectés

@@ -53,10 +53,6 @@ public sealed class DispatchController(
         return View(await queries.CalendarAsync(start, cancellationToken));
     }
 
-    [HttpGet("carte")]
-    public async Task<IActionResult> Map(CancellationToken cancellationToken) =>
-        View((await queries.QueueAsync(cancellationToken)).Where(i => i.Latitude is not null).ToList());
-
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> Show(Guid id, CancellationToken cancellationToken)
     {

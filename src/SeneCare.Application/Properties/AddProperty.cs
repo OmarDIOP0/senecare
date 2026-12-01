@@ -18,7 +18,8 @@ public sealed record AddPropertyCommand(
     double? Longitude,
     string? Landmark,
     string? Details,
-    IReadOnlyList<UploadedFile> Photos);
+    IReadOnlyList<UploadedFile> Photos,
+    string? AddressText = null);
 
 /// <summary>
 /// « Ajouter mon logement » / « Ajouter un site ». For a household, each home gets its own « Maisons » (or « Villas »)
@@ -72,7 +73,7 @@ public sealed class AddPropertyHandler(IApplicationDbContext db, AccessControl a
         try
         {
             var location = command.Latitude is { } lat && command.Longitude is { } lng ? new GeoPoint(lat, lng) : null;
-            var address = new Address(neighborhoodId, location, command.Landmark, command.Details);
+            var address = new Address(neighborhoodId, location, command.Landmark, command.Details, command.AddressText);
             property = new Property(account.Id, command.Kind, command.Name ?? string.Empty, address, clock.GetUtcNow());
         }
         catch (DomainException ex)

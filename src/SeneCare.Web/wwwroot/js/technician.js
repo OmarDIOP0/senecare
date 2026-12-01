@@ -59,7 +59,10 @@
       }
     }
 
-    // ---- « En route »: share the position with the customer (≈ every 20 s, or after 100 m). ----
+    // ---- « En route »: share the position with the customer. Never more often than every 5 s; sent when the
+    // technician moved more than 20 m, or every 10 s at most otherwise. The screen is kept awake (Wake Lock): a web
+    // app cannot send its position in the background (iPhone above all). The block exists only « en route »: on
+    // arrival the page changes and the sending stops with it. ----
     const share = document.querySelector("[data-share-position]");
     if (share && window.signalR && navigator.geolocation) {
       const status = share.querySelector("[data-share-status]");
@@ -69,19 +72,39 @@
       const send = (position) => {
         const point = { lat: position.coords.latitude, lng: position.coords.longitude };
         const now = Date.now();
-        if (last && now - lastAt < 20000 && distanceKm(last, point) < 0.1) return;
+        const elapsed = now - lastAt;
+        if (last && (elapsed < 5000 || (elapsed < 10000 && distanceKm(last, point) < 0.02))) return;
         if (connection.state !== "Connected") return;
+        lastAt = now;
         connection.invoke("Share", share.dataset.intervention, point.lat, point.lng).then(() => {
           last = point;
-          lastAt = now;
           if (status) status.textContent = share.dataset.textShared;
         }).catch(() => {});
       };
       connection.start().catch(() => {});
-      navigator.geolocation.watchPosition(send, () => { if (status) status.textContent = share.dataset.textDenied; }, {
+      const watch = navigator.geolocation.watchPosition(send, () => { if (status) status.textContent = share.dataset.textDenied; }, {
         enableHighAccuracy: true,
-        maximumAge: 15000,
+        maximumAge: 5000,
         timeout: 30000,
+      });
+
+      let lock = null;
+      const keepAwake = async () => {
+        try {
+          if ("wakeLock" in navigator && document.visibilityState === "visible" && !lock) {
+            lock = await navigator.wakeLock.request("screen");
+            lock.addEventListener("release", () => (lock = null));
+          }
+        } catch {
+          /* refused (battery saver): the message asks to keep the app open */
+        }
+      };
+      keepAwake();
+      document.addEventListener("visibilitychange", keepAwake);
+      window.addEventListener("pagehide", () => {
+        navigator.geolocation.clearWatch(watch);
+        lock?.release().catch(() => {});
+        connection.stop().catch(() => {});
       });
     }
 

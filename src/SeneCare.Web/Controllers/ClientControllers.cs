@@ -38,7 +38,7 @@ public sealed class PropertiesController(PropertyQueries queries, AddPropertyHan
             new AddPropertyCommand(
                 User.GetUserId()!.Value, form.Kind, form.Name, form.NeighborhoodId,
                 PropertyFormModel.ParseCoordinate(form.Latitude), PropertyFormModel.ParseCoordinate(form.Longitude),
-                form.Landmark, form.Details, [.. photos.Select(p => new UploadedFile(p.OpenReadStream(), p.Length))]),
+                form.Landmark, form.Details, [.. photos.Select(p => new UploadedFile(p.OpenReadStream(), p.Length))], form.AddressText),
             cancellationToken);
 
         if (!result.IsSuccess)

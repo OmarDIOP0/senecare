@@ -65,6 +65,24 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(10);
         });
 
+        // Maps: OpenRouteService directions (key on the server only) and Nominatim addresses (Senegal), 10 s per call.
+        services.Configure<SeneCare.Application.Maps.MapOptions>(configuration.GetSection(SeneCare.Application.Maps.MapOptions.SectionName));
+        services.Configure<Maps.OpenRouteServiceOptions>(configuration.GetSection(Maps.OpenRouteServiceOptions.SectionName));
+        services.Configure<Maps.GeocodingOptions>(configuration.GetSection(Maps.GeocodingOptions.SectionName));
+        services.AddSingleton<SeneCare.Application.Maps.IRouteMemory, Maps.MemoryRouteMemory>();
+        services.AddHttpClient<SeneCare.Application.Maps.IRouting, Maps.OpenRouteServiceRouting>((sp, client) =>
+        {
+            client.BaseAddress = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<Maps.OpenRouteServiceOptions>>().Value.BaseUrl;
+            client.Timeout = TimeSpan.FromSeconds(10);
+        });
+        services.AddHttpClient<SeneCare.Application.Maps.IGeocoder, Maps.NominatimGeocoder>((sp, client) =>
+        {
+            var geocoding = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<Maps.GeocodingOptions>>().Value;
+            client.BaseAddress = geocoding.BaseUrl;
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(geocoding.UserAgent);
+        });
+
         AddMessaging(services, configuration);
 
         services.AddHealthChecks()

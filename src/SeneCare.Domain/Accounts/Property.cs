@@ -22,12 +22,14 @@ public sealed record Address
     public const int LandmarkMaxLength = 250;
     public const int DetailsMaxLength = 250;
 
+    public const int TextMaxLength = 300;
+
     // For EF Core materialization (nested GeoPoint cannot be bound through the constructor).
     private Address()
     {
     }
 
-    public Address(Guid neighborhoodId, GeoPoint? location, string? landmark, string? details)
+    public Address(Guid neighborhoodId, GeoPoint? location, string? landmark, string? details, string? text = null)
     {
         if (neighborhoodId == Guid.Empty)
         {
@@ -43,6 +45,7 @@ public sealed record Address
         Location = location;
         Landmark = Guard.Optional(landmark, "address.landmark", LandmarkMaxLength);
         Details = Guard.Optional(details, "address.details", DetailsMaxLength);
+        Text = Guard.Optional(text, "address.text", TextMaxLength);
     }
 
     public Guid NeighborhoodId { get; private init; }
@@ -53,6 +56,9 @@ public sealed record Address
 
     /// <summary>Street, building, floor, door…</summary>
     public string? Details { get; private init; }
+
+    /// <summary>Approximate address of the map point (« Rue OKM-12, Ouakam, Dakar »), proposed by the map, editable.</summary>
+    public string? Text { get; private init; }
 }
 
 /// <summary>A building looked after by SENECARE: a home of a household, or a site of a business.</summary>

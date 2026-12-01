@@ -1,0 +1,37 @@
+@model HomeMapModel
+@* The home's position (js/map.js): a pin fixed in the middle of the map, the person moves the map under it; address
+   search, « Utiliser ma position », approximate address of the point (editable). Lat / lng inputs: in the form. *@
+<section aria-labelledby="carte-titre">
+    <h2 id="carte-titre" class="sc-label">@L["Property_Map"]</h2>
+    <p class="sc-aide">@L[Model.HintKey]</p>
+    <div class="relative mt-1.5">
+        <label class="sr-only" for="carte-recherche">@L["Map_Search_Label"]</label>
+        <sc-icon name="search" class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-charbon-pale" />
+        <input id="carte-recherche" type="search" autocomplete="off" spellcheck="false" class="sc-input mt-0 pl-8"
+               placeholder="@L["Map_Search_Placeholder"]" data-map-search data-text-none="@L["Map_Search_None"]" />
+    </div>
+    <ul class="mt-1.5 divide-y divide-ligne overflow-hidden rounded-md border border-ligne bg-surface empty:hidden" data-map-results aria-live="polite"></ul>
+    @* isolate: the map's layers stay below the tab bar. *@
+    <div class="relative isolate mt-2 overflow-hidden rounded-md border border-ligne">
+        <div id="carte" class="@Model.HeightClass bg-sable" data-map data-lat-input="@(Model.IdPrefix)Latitude" data-lng-input="@(Model.IdPrefix)Longitude"
+             data-text-no-webgl="@L["Map_NoWebgl"]" data-text-map-error="@L["Map_Error"]"
+             role="application" aria-label="@L["Property_Map"]"></div>
+        @* Plan / Satellite: on the aerial view the person recognises the roof. *@
+        <button type="button" hidden data-map-layer data-text-satellite="@L["Map_Satellite"]" data-text-plan="@L["Map_Plan"]"
+                class="sc-tap absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-ligne bg-surface px-3.5 text-sm font-semibold text-charbon shadow-md">
+            <sc-icon name="layers" class="size-4 text-laterite" /><span data-map-layer-text>@L["Map_Satellite"]</span>
+        </button>
+    </div>
+    <p class="sc-aide mt-1.5" data-map-hint hidden="@Model.Placed">@L["Map_MoveHint"]</p>
+    <button type="button" class="sc-btn-secondaire mt-2" data-map-locate data-text-locating="@L["Property_Locating"]" data-text-denied="@L["Property_Locate_Denied"]" data-text-blocked="@L["Property_Locate_Blocked"]" data-text-off="@L["Property_Locate_Off"]" data-text-timeout="@L["Property_Locate_Timeout"]">
+        <sc-icon name="locate-fixed" />@L["Property_Locate"]
+    </button>
+    @* Pin far from the chosen neighborhood, or outside Senegal; the server refuses it as well. *@
+    <p class="sc-error mt-2" role="alert" hidden data-map-warning data-text-far="@L["Property_Map_Far"]" data-text-abroad="@L["Property_Map_Abroad"]"></p>
+    <div class="mt-3">
+        <label class="sc-label" for="@(Model.IdPrefix)AddressText">@L["Property_AddressText"]</label>
+        <input id="@(Model.IdPrefix)AddressText" name="@(Model.Prefix)AddressText" value="@Model.AddressText" maxlength="300" class="sc-input"
+               placeholder="@L["Property_AddressText_Placeholder"]" data-map-address />
+        <p class="sc-aide">@L["Property_AddressText_Hint"]</p>
+    </div>
+</section>

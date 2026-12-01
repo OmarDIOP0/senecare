@@ -77,6 +77,7 @@ internal sealed class PropertyConfiguration : IEntityTypeConfiguration<Property>
             a.Property(x => x.NeighborhoodId).HasColumnName("neighborhood_id");
             a.Property(x => x.Landmark).HasColumnName("landmark").HasMaxLength(Address.LandmarkMaxLength);
             a.Property(x => x.Details).HasColumnName("address_details").HasMaxLength(Address.DetailsMaxLength);
+            a.Property(x => x.Text).HasColumnName("address_text").HasMaxLength(Address.TextMaxLength);
             a.OwnsOne(x => x.Location, g =>
             {
                 g.Property(p => p.Latitude).HasColumnName("latitude");

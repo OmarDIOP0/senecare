@@ -29,6 +29,12 @@ public enum TimelineState
 
 public sealed record TimelineStep(string Label, TimelineState State, DateTimeOffset? At = null, string? Note = null);
 
+/// <summary>The home's map (Ui/_HomeMap): field prefix (« » or « Property. »), help text key, map height, current values.</summary>
+public sealed record HomeMapModel(string Prefix, string HintKey, string HeightClass, string? AddressText = null, bool Placed = false)
+{
+    public string IdPrefix => Prefix.Replace('.', '_');
+}
+
 public sealed record PhotoUploaderModel(string Name, string Label, int MaxPhotos = 6, string? Id = null);
 
 public enum EmptyIllustration
